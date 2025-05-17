@@ -69,7 +69,6 @@ public class GameGUI extends JFrame {
         });
     }
 
-    
 
     private void resetOverlay() {
         for (JPanel[] row : cells) {
