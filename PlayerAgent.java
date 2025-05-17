@@ -8,8 +8,8 @@ import java.util.*;
 
 public class PlayerAgent extends Agent {
 
-    private int x, y;
-    private int goalX, goalY;
+    public int x, y, goalX, goalY;
+
     private int blockedTurns = 0;
     private List<String> tokens = new ArrayList<>();
 

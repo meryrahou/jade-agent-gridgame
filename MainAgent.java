@@ -9,6 +9,7 @@ public class MainAgent extends Agent {
 
     public static final int WIDTH = 7;
     public static final int HEIGHT = 5;
+    private GameGUI gui;
     public static final String[] COLORS = {"Red", "Blue", "Green", "Yellow"};
 
     private Case[][] grid = new Case[HEIGHT][WIDTH];
@@ -18,6 +19,8 @@ public class MainAgent extends Agent {
     @Override
     protected void setup() {
         System.out.println(getLocalName() + ": Initializing the game...");
+
+        gui = new GameGUI(grid);
 
         initGrid();
         assignPlayers();
@@ -105,8 +108,11 @@ public class MainAgent extends Agent {
                 pdata.setTokens(new ArrayList<>(updatedTokens));
 
                 if (pdata.isAtGoal()) {
+                    gui.updatePlayerPosition(currentPlayer, pdata.x, pdata.y, pdata.goalX, pdata.goalY);
                     System.out.println(currentPlayer + " has reached the goal! Game Over.");
                     gameOver = true;
+                } else {
+                    gui.updatePlayerPosition(currentPlayer, pdata.x, pdata.y, pdata.goalX, pdata.goalY);
                 }
 
                 // TODO: Add scoring logic, block counter, token trading, etc.
