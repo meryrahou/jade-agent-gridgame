@@ -14,6 +14,9 @@ public class MainAgent extends Agent {
     public static final int HEIGHT = 5;
     public static final String[] COLORS = {"Red", "Blue", "Green", "Yellow"};
 
+    private static final int NUM_PLAYERS = 2;  // change this number as needed
+
+
     private Case[][] grid = new Case[HEIGHT][WIDTH];
     private Map<String, PlayerData> players = new HashMap<>();
     private int turnCount = 0;
@@ -45,7 +48,7 @@ public class MainAgent extends Agent {
         Random rand = new Random();
 
         // Define two players
-        for (int i = 1; i <= 2; i++) {
+        for (int i = 1; i <= NUM_PLAYERS; i++) {
             String name = "Player" + i;
             int startX = rand.nextInt(WIDTH);
             int startY = rand.nextInt(HEIGHT);
@@ -79,6 +82,7 @@ public class MainAgent extends Agent {
     private class GameBehaviour extends Behaviour {
 
         private boolean gameOver = false;
+        private int currentPlayerIndex = 1; // start with Player1
 
         @Override
         public void action() {
@@ -86,8 +90,7 @@ public class MainAgent extends Agent {
 
             turnCount++;
 
-            // Alternate turns: Player1 -> Player2
-            String currentPlayer = (turnCount % 2 == 1) ? "Player1" : "Player2";
+            String currentPlayer = "Player" + currentPlayerIndex;
             System.out.println("Turn " + turnCount + ": Asking " + currentPlayer + " to play.");
 
             ACLMessage turnMsg = new ACLMessage(ACLMessage.REQUEST);
@@ -95,7 +98,6 @@ public class MainAgent extends Agent {
             turnMsg.setConversationId("your-turn");
             send(turnMsg);
 
-            // Wait for response
             ACLMessage reply = blockingReceive();
 
             if (reply != null && reply.getConversationId().equals("turn-result")) {
@@ -104,7 +106,7 @@ public class MainAgent extends Agent {
                 int x = Integer.parseInt(data[0]);
                 int y = Integer.parseInt(data[1]);
                 List<String> updatedTokens = Arrays.asList(data[2].split(","));
-                boolean wasBlocked = data.length > 3 && data[3].equalsIgnoreCase("BLOCKED"); // ✅ correct
+                boolean wasBlocked = data.length > 3 && data[3].equalsIgnoreCase("BLOCKED");
 
                 PlayerData pdata = players.get(currentPlayer);
                 pdata.setX(x);
@@ -123,11 +125,10 @@ public class MainAgent extends Agent {
                     gameOver = true;
                 }
 
-                // 🚨 Check if both are blocked 3+ times
-                PlayerData p1 = players.get("Player1");
-                PlayerData p2 = players.get("Player2");
-                if (p1.getBlockCount() >= 3 && p2.getBlockCount() >= 3) {
-                    System.out.println("Both players are blocked. Game Over.");
+                boolean allBlocked = players.values().stream()
+                    .allMatch(p -> p.getBlockCount() >= 3);
+                if (allBlocked) {
+                    System.out.println("All players are blocked. Game Over.");
                     gameOver = true;
                 }
 
@@ -136,6 +137,12 @@ public class MainAgent extends Agent {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
+            }
+
+            // Move to next player, looping back to 1
+            currentPlayerIndex++;
+            if (currentPlayerIndex > NUM_PLAYERS) {
+                currentPlayerIndex = 1;
             }
         }
 
