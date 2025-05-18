@@ -100,7 +100,7 @@ public class MainAgent extends Agent {
             turnCount++;
 
             String currentPlayer = "Player" + currentPlayerIndex;
-            System.out.println("Turn " + turnCount + ": Asking " + currentPlayer + " to play.");
+            System.out.println(String.format("=== Turn %d: %s's move ===", turnCount, currentPlayer));
 
 
 
@@ -142,20 +142,20 @@ public class MainAgent extends Agent {
 
                 if (wasBlocked) {
                     pdata.incrementBlockCount();
-                    System.out.println(currentPlayer + " is blocked " + pdata.getBlockCount() + " times.");
+                    System.out.println(String.format("[Blocked] %s is blocked %d time(s) consecutively.", currentPlayer, pdata.getBlockCount()));
                 }
 
                 gui.updatePlayerPosition(pdata.name, pdata.x, pdata.y, pdata.goalX, pdata.goalY);
 
                 if (pdata.isAtGoal()) {
-                    System.out.println(currentPlayer + " has reached the goal! Game Over.");
+                    System.out.println("🏁 " + getLocalName() + ": Reached the goal at (" + x + "," + y + ")! Victory is mine! 🎉");
                     gameOver = true;
                 }
 
                 boolean allBlocked = players.values().stream()
                     .allMatch(p -> p.getBlockCount() >= 3);
                 if (allBlocked) {
-                    System.out.println("All players are blocked. Game Over.");
+                    System.out.println(">>> All players are blocked for 3 turns in a row. Game Over.");
                     gameOver = true;
                 }
 
