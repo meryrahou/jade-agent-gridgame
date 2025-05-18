@@ -13,7 +13,7 @@ public class StartJADE {
 
         // Create main container profile
         Profile p = new ProfileImpl();
-        p.setParameter(Profile.GUI, "true"); // show JADE GUI
+        p.setParameter(Profile.GUI, "false"); // show JADE GUI
 
         // Create main container
         AgentContainer mainContainer = rt.createMainContainer(p);
