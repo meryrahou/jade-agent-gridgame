@@ -51,10 +51,19 @@ public class GameGUI extends JFrame {
             // Track player's goal
             playerGoals.put(playerName, new Point(goalX, goalY));
 
-            // Highlight all goal cells (for all players)
+            // Highlight and label all goal cells
             for (Map.Entry<String, Point> entry : playerGoals.entrySet()) {
                 Point goal = entry.getValue();
+
                 cells[goal.y][goal.x].setBorder(BorderFactory.createLineBorder(Color.MAGENTA, 3));
+
+                JLabel goalLabel = new JLabel("Goal " + entry.getKey().substring(entry.getKey().length() - 1));
+                goalLabel.setFont(new Font("Arial", Font.BOLD, 10));
+                goalLabel.setForeground(Color.MAGENTA);
+                goalLabel.setHorizontalAlignment(SwingConstants.CENTER);
+                goalLabel.setVerticalAlignment(SwingConstants.BOTTOM);
+
+                cells[goal.y][goal.x].add(goalLabel);
             }
 
             // Show player position
@@ -69,7 +78,6 @@ public class GameGUI extends JFrame {
         });
     }
 
-    
 
     private void resetOverlay() {
         for (JPanel[] row : cells) {
