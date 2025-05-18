@@ -157,14 +157,18 @@ public class GameGUI extends JFrame {
     }
 
     private Color getTrailColor(String playerName) {
-        // Assign trail colors per player for clarity
         switch (playerName) {
             case "Player1":
-                return new Color(0, 0, 0, 180); // Semi-transparent black
+                return new Color(0, 0, 0, 180);        // Semi-transparent black
             case "Player2":
-                return new Color(255, 255, 255, 180); // Semi-transparent white
+                return new Color(255, 255, 255, 180);  // Semi-transparent white
+            case "Player3":
+                return new Color(255, 0, 0, 180);      // Semi-transparent red
+            case "Player4":
+                return new Color(0, 0, 255, 180);      // Semi-transparent blue
             default:
                 return Color.GRAY;
         }
     }
+
 }

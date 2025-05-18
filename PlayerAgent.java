@@ -36,7 +36,7 @@ public class PlayerAgent extends Agent {
                     handleInit(msg.getContent());
                     break;
                 case "your-turn":
-                    handleTurn();
+                    handleTurn(msg);
                     break;
                 case "negotiation":
                     handleProposal(msg);
@@ -64,8 +64,11 @@ public class PlayerAgent extends Agent {
             System.out.println(getLocalName() + " has tokens: " + tokens);
         }
                 
-        private void handleTurn() {
+        private void handleTurn(ACLMessage msg) {
             System.out.println(getLocalName() + ": My turn.");
+
+            // Color required to move, sent by MainAgent
+            String requiredColor = msg.getContent();
 
             int nextX = x, nextY = y;
 
@@ -74,7 +77,6 @@ public class PlayerAgent extends Agent {
             else if (y < goalY) nextY++;
             else if (y > goalY) nextY--;
 
-            String requiredColor = guessColor(nextX, nextY); // Placeholder
             boolean canMove = tokens.contains(requiredColor);
 
             if (canMove) {
@@ -99,8 +101,9 @@ public class PlayerAgent extends Agent {
                 String offer = tokens.isEmpty() ? "NONE" : tokens.get(0); // pick something to offer
 
                 ACLMessage propose = new ACLMessage(ACLMessage.PROPOSE);
-                String other = getLocalName().equals("Player1") ? "Player2" : "Player1";
-                propose.addReceiver(new AID(other, AID.ISLOCALNAME));
+                List<String> otherPlayers = new ArrayList<>(Arrays.asList("Player1", "Player2", "Player3", "Player4")); // Update if NUM_PLAYERS changes
+                otherPlayers.remove(getLocalName());
+                String other = otherPlayers.get(new Random().nextInt(otherPlayers.size()));                propose.addReceiver(new AID(other, AID.ISLOCALNAME));
                 propose.setConversationId("negotiation");
                 propose.setContent("Need:" + needed + ";Offer:" + offer);
                 send(propose);

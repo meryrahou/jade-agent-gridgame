@@ -46,19 +46,27 @@ public class MainAgent extends Agent {
 
     private void assignPlayers() {
         Random rand = new Random();
+        Set<String> usedPositions = new HashSet<>();
 
-        // Define two players
         for (int i = 1; i <= NUM_PLAYERS; i++) {
             String name = "Player" + i;
-            int startX = rand.nextInt(WIDTH);
-            int startY = rand.nextInt(HEIGHT);
-            int goalX = rand.nextInt(WIDTH);
-            int goalY = rand.nextInt(HEIGHT);
 
-            while (startX == goalX && startY == goalY) {
+            int startX, startY, goalX, goalY;
+            String startPos;
+
+            // Ensure start position is unique
+            do {
+                startX = rand.nextInt(WIDTH);
+                startY = rand.nextInt(HEIGHT);
+                startPos = startX + "," + startY;
+            } while (usedPositions.contains(startPos));
+
+            usedPositions.add(startPos);
+
+            do {
                 goalX = rand.nextInt(WIDTH);
                 goalY = rand.nextInt(HEIGHT);
-            }
+            } while (goalX == startX && goalY == startY);
 
             // Assign 5 random tokens
             List<String> tokens = new ArrayList<>();
@@ -79,6 +87,7 @@ public class MainAgent extends Agent {
         }
     }
 
+
     private class GameBehaviour extends Behaviour {
 
         private boolean gameOver = false;
@@ -93,10 +102,28 @@ public class MainAgent extends Agent {
             String currentPlayer = "Player" + currentPlayerIndex;
             System.out.println("Turn " + turnCount + ": Asking " + currentPlayer + " to play.");
 
+
+
+            PlayerData pdata = players.get(currentPlayer);
+            // Calculate next position towards goal
+            int nextX = pdata.x, nextY = pdata.y;
+            if (pdata.x < pdata.goalX) nextX++;
+            else if (pdata.x > pdata.goalX) nextX--;
+            else if (pdata.y < pdata.goalY) nextY++;
+            else if (pdata.y > pdata.goalY) nextY--;
+
+            // Get color of next cell from grid
+            String nextColor = grid[nextY][nextX].getColor();
+
             ACLMessage turnMsg = new ACLMessage(ACLMessage.REQUEST);
             turnMsg.addReceiver(new AID(currentPlayer, AID.ISLOCALNAME));
             turnMsg.setConversationId("your-turn");
+
+            // Send required color as content
+            turnMsg.setContent(nextColor);
             send(turnMsg);
+
+
 
             ACLMessage reply = blockingReceive();
 
@@ -108,7 +135,7 @@ public class MainAgent extends Agent {
                 List<String> updatedTokens = Arrays.asList(data[2].split(","));
                 boolean wasBlocked = data.length > 3 && data[3].equalsIgnoreCase("BLOCKED");
 
-                PlayerData pdata = players.get(currentPlayer);
+                pdata = players.get(currentPlayer);
                 pdata.setX(x);
                 pdata.setY(y);
                 pdata.setTokens(new ArrayList<>(updatedTokens));
