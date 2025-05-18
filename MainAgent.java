@@ -104,12 +104,18 @@ public class MainAgent extends Agent {
                 int x = Integer.parseInt(data[0]);
                 int y = Integer.parseInt(data[1]);
                 List<String> updatedTokens = Arrays.asList(data[2].split(","));
-                String status = data.length > 3 ? data[3] : "OK";  // default "OK" if missing
+                boolean wasBlocked = data.length > 3 && data[3].equalsIgnoreCase("BLOCKED"); // ✅ correct
 
                 PlayerData pdata = players.get(currentPlayer);
                 pdata.setX(x);
                 pdata.setY(y);
                 pdata.setTokens(new ArrayList<>(updatedTokens));
+
+                if (wasBlocked) {
+                    pdata.incrementBlockCount();
+                    System.out.println(currentPlayer + " is blocked " + pdata.getBlockCount() + " times.");
+                }
+
                 gui.updatePlayerPosition(pdata.name, pdata.x, pdata.y, pdata.goalX, pdata.goalY);
 
                 if (pdata.isAtGoal()) {
@@ -117,8 +123,11 @@ public class MainAgent extends Agent {
                     gameOver = true;
                 }
 
-                if ("BLOCKED".equals(status)) {
-                    System.out.println(currentPlayer + " is blocked 3 times. Game over for " + currentPlayer);
+                // 🚨 Check if both are blocked 3+ times
+                PlayerData p1 = players.get("Player1");
+                PlayerData p2 = players.get("Player2");
+                if (p1.getBlockCount() >= 3 && p2.getBlockCount() >= 3) {
+                    System.out.println("Both players are blocked. Game Over.");
                     gameOver = true;
                 }
 
@@ -142,6 +151,7 @@ public class MainAgent extends Agent {
         private final int goalX, goalY;
         private int x, y;
         private List<String> tokens;
+        private int blockCount = 0; // Track how many times this player was blocked
 
         public PlayerData(String name, int startX, int startY, int goalX, int goalY, List<String> tokens) {
             this.name = name;
@@ -156,14 +166,21 @@ public class MainAgent extends Agent {
             return x == goalX && y == goalY;
         }
 
+        public void incrementBlockCount() {
+            blockCount++;
+        }
+
+        public int getBlockCount() {
+            return blockCount;
+        }
+
         public void setX(int x) { this.x = x; }
-
         public void setY(int y) { this.y = y; }
-
         public void setTokens(List<String> tokens) { this.tokens = tokens; }
 
         public String toMessage() {
             return x + "," + y + ";" + goalX + "," + goalY + ";" + String.join(",", tokens);
         }
     }
+
 }
