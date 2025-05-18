@@ -6,6 +6,7 @@ import java.util.Map;
 public class GameGUI extends JFrame {
     
     private final Map<String, Point> playerGoals = new HashMap<>();
+    private final Map<String, Point> playerPositions = new HashMap<>();
 
     private static final int CELL_SIZE = 100;
     private static final Color[] COLORS = {
@@ -48,31 +49,37 @@ public class GameGUI extends JFrame {
         SwingUtilities.invokeLater(() -> {
             resetOverlay();
 
-            // Track player's goal
+            // Update player goal
             playerGoals.put(playerName, new Point(goalX, goalY));
 
-            // Highlight and label all goal cells
+            // Update player position
+            playerPositions.put(playerName, new Point(x, y));
+
+            // Draw goals for all players
             for (Map.Entry<String, Point> entry : playerGoals.entrySet()) {
                 Point goal = entry.getValue();
-
                 cells[goal.y][goal.x].setBorder(BorderFactory.createLineBorder(Color.MAGENTA, 3));
 
-                JLabel goalLabel = new JLabel("Goal " + entry.getKey().substring(entry.getKey().length() - 1));
+                JLabel goalLabel = new JLabel(entry.getKey() + "'s Goal");
                 goalLabel.setFont(new Font("Arial", Font.BOLD, 10));
                 goalLabel.setForeground(Color.MAGENTA);
                 goalLabel.setHorizontalAlignment(SwingConstants.CENTER);
                 goalLabel.setVerticalAlignment(SwingConstants.BOTTOM);
-
                 cells[goal.y][goal.x].add(goalLabel);
             }
 
-            // Show player position
-            JLabel label = new JLabel(playerName);
-            label.setFont(new Font("Arial", Font.BOLD, 12));
-            label.setForeground(Color.WHITE);
+            // Draw all players
+            for (Map.Entry<String, Point> playerEntry : playerPositions.entrySet()) {
+                String player = playerEntry.getKey();
+                Point pos = playerEntry.getValue();
 
-            cells[y][x].add(label);
-            cells[y][x].setBackground(Color.BLACK); // Player's current position
+                JLabel playerLabel = new JLabel(player);
+                playerLabel.setFont(new Font("Arial", Font.BOLD, 12));
+                playerLabel.setForeground(Color.WHITE);
+
+                cells[pos.y][pos.x].add(playerLabel);
+                cells[pos.y][pos.x].setBackground(Color.BLACK); // Highlight player cell
+            }
 
             repaint();
         });
