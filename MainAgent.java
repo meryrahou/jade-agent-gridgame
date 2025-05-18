@@ -128,8 +128,6 @@ public class MainAgent extends Agent {
                     e.printStackTrace();
                 }
             }
-
-                // TODO: Add scoring logic, block counter, token trading, etc.
         }
 
         @Override
