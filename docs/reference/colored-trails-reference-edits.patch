@@ -1,0 +1,268 @@
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+deleted file mode 100644
+index 13566b8..0000000
+--- a/.idea/.gitignore
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# Default ignored files
+-/shelf/
+-/workspace.xml
+-# Editor-based HTTP Client requests
+-/httpRequests/
+-# Datasource local storage ignored files
+-/dataSources/
+-/dataSources.local.xml
+diff --git a/.idea/jsLibraryMappings.xml b/.idea/jsLibraryMappings.xml
+deleted file mode 100644
+index d44a445..0000000
+--- a/.idea/jsLibraryMappings.xml
++++ /dev/null
+@@ -1,6 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="JavaScriptLibraryMappings">
+-    <file url="PROJECT" libraries="{@types/jade}" />
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/.idea/libraries/jade.xml b/.idea/libraries/jade.xml
+deleted file mode 100644
+index b386a36..0000000
+--- a/.idea/libraries/jade.xml
++++ /dev/null
+@@ -1,9 +0,0 @@
+-<component name="libraryTable">
+-  <library name="jade">
+-    <CLASSES>
+-      <root url="jar://$PROJECT_DIR$/../../../../iriad/jade/lib/jade.jar!/jade" />
+-    </CLASSES>
+-    <JAVADOC />
+-    <SOURCES />
+-  </library>
+-</component>
+\ No newline at end of file
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+deleted file mode 100644
+index 6f29fee..0000000
+--- a/.idea/misc.xml
++++ /dev/null
+@@ -1,6 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="21" project-jdk-type="JavaSDK">
+-    <output url="file://$PROJECT_DIR$/out" />
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+deleted file mode 100644
+index aace7f2..0000000
+--- a/.idea/modules.xml
++++ /dev/null
+@@ -1,8 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ProjectModuleManager">
+-    <modules>
+-      <module fileurl="file://$PROJECT_DIR$/IRIAD_PR3.iml" filepath="$PROJECT_DIR$/IRIAD_PR3.iml" />
+-    </modules>
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+deleted file mode 100644
+index bc62330..0000000
+--- a/.idea/vcs.xml
++++ /dev/null
+@@ -1,7 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="VcsDirectoryMappings">
+-    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+-    <mapping directory="$PROJECT_DIR$/Colored-Trails-game" vcs="Git" />
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/APDescription.txt b/APDescription.txt
+deleted file mode 100644
+index 4cfb604..0000000
+--- a/APDescription.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-( ap-description  :name "192.168.1.43:1099/JADE" :ap-services (set ( ap-service  :name fipa.mts.mtp.http.std :type fipa.mts.mtp.http.std :addresses (sequence http://DESKTOP-IOEV0SD:7778/acc))))
+diff --git a/Colored-Trails-game b/Colored-Trails-game
+deleted file mode 160000
+index aed04d8..0000000
+--- a/Colored-Trails-game
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit aed04d8a1fe47e54822613a176e93849bb3af140
+diff --git a/IRIAD_PR3.iml b/IRIAD_PR3.iml
+deleted file mode 100644
+index 0aa2702..0000000
+--- a/IRIAD_PR3.iml
++++ /dev/null
+@@ -1,22 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<module type="JAVA_MODULE" version="4">
+-  <component name="NewModuleRootManager" inherit-compiler-output="true">
+-    <exclude-output />
+-    <content url="file://$MODULE_DIR$">
+-      <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
+-    </content>
+-    <orderEntry type="inheritedJdk" />
+-    <orderEntry type="sourceFolder" forTests="false" />
+-    <orderEntry type="library" name="@types/jade" level="application" />
+-    <orderEntry type="library" name="jade" level="project" />
+-    <orderEntry type="module-library" exported="">
+-      <library>
+-        <CLASSES>
+-          <root url="jar://C:/iriad/jade/lib/jade.jar!/" />
+-        </CLASSES>
+-        <JAVADOC />
+-        <SOURCES />
+-      </library>
+-    </orderEntry>
+-  </component>
+-</module>
+\ No newline at end of file
+diff --git a/MTPs-Main-Container.txt b/MTPs-Main-Container.txt
+deleted file mode 100644
+index d51c2d7..0000000
+--- a/MTPs-Main-Container.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-http://DESKTOP-IOEV0SD:7778/acc
+diff --git a/src/APDescription.txt b/src/APDescription.txt
+new file mode 100644
+index 0000000..5f061dc
+--- /dev/null
++++ b/src/APDescription.txt
+@@ -0,0 +1 @@
++( ap-description  :name "172.20.10.2:1099/JADE" :ap-services (set ( ap-service  :name fipa.mts.mtp.http.std :type fipa.mts.mtp.http.std :addresses (sequence http://localhost:7778/acc))))
+diff --git a/src/MTPs-Main-Container.txt b/src/MTPs-Main-Container.txt
+new file mode 100644
+index 0000000..f5617c1
+--- /dev/null
++++ b/src/MTPs-Main-Container.txt
+@@ -0,0 +1 @@
++http://localhost:7778/acc
+diff --git a/src/MainAgent.java b/src/MainAgent.java
+index adb1478..35ad638 100644
+--- a/src/MainAgent.java
++++ b/src/MainAgent.java
+@@ -27,7 +27,7 @@ public class MainAgent extends Agent {
+         // Define the target position
+         int targetX = GRID_WIDTH / 2;
+         int targetY = GRID_HEIGHT / 2;
+-        Icon targetIcon = new ImageIcon("icons/red-flag.png");
++        Icon targetIcon = new ImageIcon("../icons/red-flag.png");
+         gui.setIconAtPosition(targetX, targetY, targetIcon, GRID_WIDTH);
+ 
+         Case targetCase = new Case(targetX, targetY);
+@@ -43,7 +43,7 @@ public class MainAgent extends Agent {
+         try {
+             ContainerController container = getContainerController();
+             for (int i = 0; i < 2; i++) {
+-                Icon icon = new ImageIcon("icons/player" + (i + 1) + "Icon.png"); // Update the path to the icon
++                Icon icon = new ImageIcon("../icons/player" + (i + 1) + "Icon.png"); // Update the path to the icon
+                 Object[] args = new Object[] { gui, startingPositions[i], icon, targetCase, playerTokens[i] };
+                 AgentController playerAgent = container.createNewAgent("PlayerAgent" + (i + 1), PlayerAgent.class.getName(), args);
+                 playerAgent.start();
+@@ -107,8 +107,8 @@ public class MainAgent extends Agent {
+ 
+     private Case[] calculateEquidistantPositions(Case targetCase, int numPlayers) {
+         Case[] positions = new Case[numPlayers];
+-        positions[0] = new Case(targetCase.x - 2, targetCase.y - 2); // Adjust the position as needed
+-        positions[1] = new Case(targetCase.x + 2, targetCase.y - 2); // Adjust the position as needed
++        positions[0] = new Case(1,0); // Adjust the position as needed
++        positions[1] = new Case(5,4); // Adjust the position as needed
+         // Add more logic here if you have more than 2 players or different equidistant logic
+         return positions;
+     }
+diff --git a/src/PlayerAgent.java b/src/PlayerAgent.java
+index ea74cac..b1865d6 100644
+--- a/src/PlayerAgent.java
++++ b/src/PlayerAgent.java
+@@ -65,38 +65,42 @@ public class PlayerAgent extends Agent {
+ 
+         @Override
+         public void action() {
+-            while (!gameStopped) { // Continue the game until it's stopped
+-                ACLMessage msg = receive();
+-                if (msg != null) {
+-                    System.out.println(getLocalName() + " received message: " + msg.getContent());
++            if (gameStopped) {
++                block();  // no message processing when game stopped
++                return;
++            }
++
++            ACLMessage msg = receive();
++            if (msg != null) {
++                System.out.println(getLocalName() + " received message: " + msg.getContent());
++                if (gui != null) {
++                    SwingUtilities.invokeLater(() -> gui.log("Received message: " + msg.getContent()));
++                }
++
++                if (msg.getContent().equals("Your turn")) {
++                    move();
++                } else if (msg.getContent().equals("reached target")) {
++                    gameStopped = true;
++                    System.out.println(getLocalName() + " reached the target! Game stopped.");
+                     if (gui != null) {
+-                        SwingUtilities.invokeLater(() -> gui.log("Received message: " + msg.getContent()));
+-                    }
+-                    // Process the message and game logic
+-                    if (msg.getContent().equals("Your turn")) {
+-                        move();
+-                    } else if (msg.getContent().equals("reached target")) {
+-                        // If a player reached the target, stop the game
+-                        gameStopped = true;
+-                        System.out.println(getLocalName() + " reached the target! Game stopped.");
+-                        if (gui != null) {
+-                            SwingUtilities.invokeLater(() -> gui.log("Agent " + getLocalName() + " reached the target! Game stopped."));
+-                        }
+-                    } else if (msg.getContent().startsWith("RequestToken")) {
+-                        String[] parts = msg.getContent().split(":");
+-                        String requestedColor = parts[0];
+-                        handleTokenRequest(msg.getSender().getLocalName(), requestedColor);
+-                    } else if (msg.getContent().startsWith("SendToken")) {
+-                        String[] parts = msg.getContent().split(":");
+-                        String tokenColor = parts[1];
+-                        handleTokenReception(tokenColor);
++                        SwingUtilities.invokeLater(() -> gui.log("Agent " + getLocalName() + " reached the target! Game stopped."));
+                     }
+-                } else {
+-                    block();
++                } else if (msg.getContent().startsWith("RequestToken")) {
++                    String[] parts = msg.getContent().split(":");
++                    String requestedColor = parts[1];
++                    handleTokenRequest(msg.getSender().getLocalName(), requestedColor);
++                } else if (msg.getContent().startsWith("SendToken")) {
++                    String[] parts = msg.getContent().split(":");
++                    String tokenColor = parts[1];
++                    handleTokenReception(tokenColor);
+                 }
++            } else {
++                block();
+             }
+         }
+ 
++
++
+         private void move() {
+             if (!isBlocked && !hasReachedTarget()) {
+                 ColorIndex[] neighbors = getNeighborColors();
+diff --git a/src/StartJADE.java b/src/StartJADE.java
+index 72c02f3..e6db4e0 100644
+--- a/src/StartJADE.java
++++ b/src/StartJADE.java
+@@ -13,7 +13,7 @@ public class StartJADE {
+ 
+         try {
+ 
+-            AgentController mainAgent = mainContainer.createNewAgent("MainAgent", MainAgent.class.getName(), null);
++            AgentController mainAgent = mainContainer.createNewAgent("Nouveau Agent", MainAgent.class.getName(), null);
+             mainAgent.start();
+         } catch (Exception e) {
+             e.printStackTrace();
