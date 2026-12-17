@@ -1,3 +1,18 @@
 find . -name "*.class" -type f -delete
 
 javac -cp ".:/Users/mery/Downloads/JADE-all-4.6.0/jade/lib/jade.jar" *.java && java -cp ".:/Users/mery/Downloads/JADE-all-4.6.0/jade/lib/jade.jar" StartJADE
+
+
+
+
+reputation
+1 player blocked for more than 3 times end game
+if more than one accepts pffer what happens
+betrayal => do by reputation
+
+
+only walks on geometric chemain : plus court chemin
+
+
+make tokens not possible to reachb goal for every player even if it has more tokens
+
