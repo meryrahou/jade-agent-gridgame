@@ -4,7 +4,7 @@ import java.util.Map;
 
 public class GameConfig {
     // Number of players in the game (up to 4)
-    public static final int NUM_PLAYERS = 4; // can change to 4
+    public static final int NUM_PLAYERS = 2; // can change to 4
 
     // Grid size (width and height)
     public static final int GRID_WIDTH = 7;
@@ -23,12 +23,12 @@ public class GameConfig {
     }
 
     // Delay (milliseconds) between agent turns for visualization
-    public static final int TURN_DELAY_MS = 2000;
+    public static final int TURN_DELAY_MS = 9000;
     
     // Tokens available in the game (4 tokens, one per player max)
     public static final String[] AVAILABLE_TOKENS = {"Red", "Blue", "Green", "Yellow"};
     // Number of tokens each player starts with
-    public static final int TOKENS_PER_PLAYER = 7;
+    public static final int TOKENS_PER_PLAYER = 10;
     
     // Probability that a player will betray in a token trade (0.0 to 1.0)
     public static final double BETRAYAL_PROBABILITY = 0.9;
